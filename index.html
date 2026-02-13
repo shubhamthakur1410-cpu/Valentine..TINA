@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tina ❤️</title>
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+text-align: center;
+padding: 20px;
+overflow: hidden;
+}
+.container {
+background: rgba(255,255,255,0.2);
+backdrop-filter: blur(15px);
+padding: 30px 20px;
+border-radius: 20px;
+width: 100%;
+max-width: 400px;
+box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+animation: fadeIn 1.5s ease-in-out;
+}
+h1 {color:white; font-size:28px; margin-bottom:15px;}
+p {color:white; font-size:16px; margin-bottom:15px; line-height:1.5;}
+.question {font-size:20px; margin:20px 0;}
+button {
+padding:12px;
+margin:10px 0;
+font-size:16px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+transition:0.3s;
+width:100%;
+}
+.yes {background-color:#ff4b7d; color:white; transition:all 0.3s ease;}
+.no {background-color:white; color:#ff4b7d; position:absolute; top:60%; left:50%; transform:translate(-50%, -50%); width:auto; padding:12px 25px;}
+.final {display:none; animation:fadeIn 2s ease-in-out forwards;}
+.hearts {position:fixed; font-size:20px; animation:float 5s linear infinite; color:white;}
+@keyframes fadeIn {from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+@keyframes float {0%{transform:translateY(100vh); opacity:1;} 100%{transform:translateY(-10vh); opacity:0;}}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+<h1>Tina ❤️</h1>
+<p>Some people enter our lives unexpectedly…</p>
+<p>And suddenly everything feels lighter, warmer, softer.</p>
+
+<div class="question">Will you be my Valentine?</div>
+
+<button class="yes" id="yesBtn" onclick="sayYes()">Yes 💖</button>
+<button class="no" id="noBtn">No 🙃</button>
+</div>
+
+<div class="container final" id="finalBox">
+<h1>You just made my heart smile ✨</h1>
+<p>I promise to cherish every moment with you.</p>
+<p>This happened for a reason… and I’m grateful it was you ❤️</p>
+</div>
+
+<!-- Background Music via YouTube -->
+<iframe id="ytMusic" width="0" height="0"
+src="https://www.youtube.com/embed/uqtn2qdsT9Q&list=RDuqtn2qdsT9Q&start_radio=1?autoplay=1&loop=1&playlist=uqtn2qdsT9Q&list=RDuqtn2qdsT9Q&start_radio=1&controls=0&mute=0"
+frameborder="0" allow="autoplay"></iframe>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+let yesSize = 16;
+
+// Playful No button + Yes grows
+noBtn.addEventListener("mouseover", function() {
+const x = Math.random() * (window.innerWidth - 100);
+const y = Math.random() * (window.innerHeight - 50);
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+
+yesSize += 2;
+yesBtn.style.fontSize = yesSize + "px";
+});
+
+function sayYes() {
+document.getElementById("mainBox").style.display = "none";
+document.getElementById("finalBox").style.display = "block";
+createHearts();
+}
+
+function createHearts() {
+setInterval(() => {
+const heart = document.createElement("div");
+heart.classList.add("hearts");
+heart.innerHTML = "❤️";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = Math.random() * 20 + 15 + "px";
+document.body.appendChild(heart);
+
+setTimeout(() => heart.remove(), 5000);
+}, 300);
+}
+
+// Mobile autoplay fix
+document.addEventListener("touchstart", function() {
+const iframe = document.getElementById("ytMusic");
+iframe.src = iframe.src; // triggers autoplay
+}, {once:true});
+</script>
+
+</body>
+</html>
